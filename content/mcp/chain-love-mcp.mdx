@@ -1,0 +1,111 @@
+---
+title: Chain.Love MCP Server for Claude
+slug: chain-love-mcp
+category: mcp
+description: >-
+  Open-source Streamable HTTP MCP server for discovering and comparing Web3 and blockchain infrastructure providers—including RPC nodes, indexers, explorers, oracles, storage, and developer tools—across 50+ networks.
+cardDescription: >-
+  Discover and compare Web3 RPC providers, indexers, explorers, oracles, and dev tools across 50+ chains via Streamable HTTP MCP.
+seoTitle: Chain.Love MCP Server for Claude
+seoDescription: >-
+  Connect Claude to Chain.Love over Streamable HTTP MCP to search, filter, and compare Web3 RPC nodes, indexers, explorers, and infrastructure across 50+ chains.
+author: Chain.Love
+authorProfileUrl: "https://github.com/Chain-Love"
+dateAdded: "2026-12-08"
+submittedBy: Toan79-83
+submittedByUrl: "https://github.com/Toan79-83"
+submittedAt: "2026-12-08"
+websiteUrl: "https://www.chain.love/mcp-gateway"
+repoUrl: "https://github.com/Chain-Love/chain.love-mcp"
+documentationUrl: "https://chain-love.gitbook.io/mcp-module"
+installable: true
+installCommand: >-
+  claude mcp add --transport http chain-love https://app.chain.love/mcp
+usageSnippet: >-
+  Connect to https://app.chain.love/mcp over Streamable HTTP to search and compare Web3 infrastructure providers across 50+ blockchain networks.
+copySnippet: |-
+  {
+    "mcpServers": {
+      "chain-love": {
+        "url": "https://app.chain.love/mcp"
+      }
+    }
+  }
+configSnippet: |-
+  {
+    "mcpServers": {
+      "chain-love": {
+        "type": "http",
+        "url": "https://app.chain.love/mcp"
+      }
+    }
+  }
+estimatedSetupTime: 2 minutes
+difficulty: beginner
+prerequisites:
+  - "An MCP client supporting remote Streamable HTTP servers (such as Claude Code or Claude Desktop)."
+safetyNotes:
+  - "Read-only infrastructure catalog queries over HTTPS; does not sign blockchain transactions or access wallets or private keys."
+  - "When configured, optional downstream MCP passthrough tools invoke external provider endpoints—review tool descriptions before approving calls."
+privacyNotes:
+  - "Hosted remote server at https://app.chain.love/mcp receives search queries and MCP tool arguments sent from your client; no local filesystem access."
+  - "Do not include secrets, API keys, or private wallet keys in MCP query arguments."
+tags:
+  - web3
+  - blockchain
+  - infrastructure
+  - remote-mcp
+keywords:
+  - chain.love mcp
+  - web3 infrastructure mcp
+  - blockchain rpc mcp server
+  - streamable http mcp
+  - claude web3 mcp
+readingTime: 3
+hasTroubleshooting: true
+hasPrerequisites: true
+hasBreakingChanges: false
+robotsIndex: true
+robotsFollow: true
+---
+
+# Chain.Love MCP Server for Claude
+
+Chain.Love MCP provides a remote Streamable HTTP Model Context Protocol server (`https://app.chain.love/mcp`) backed by the open-source [`Chain-Love/chain-love`](https://github.com/Chain-Love/chain-love) Web3 infrastructure registry across 50+ blockchain networks.
+
+## Prerequisites
+
+- An MCP client supporting remote Streamable HTTP servers (such as Claude Code or Claude Desktop).
+- Optional downstream provider credentials (`x-chainlove-cred-<credentialKey>` headers) only when invoking private downstream MCP servers listed in `mcpservers.csv`.
+
+## Setup and Configuration
+
+Add the remote Streamable HTTP endpoint directly with Claude Code CLI:
+
+```bash
+claude mcp add --transport http chain-love https://app.chain.love/mcp
+```
+
+Or add the server entry to your `.mcp.json` / MCP client configuration:
+
+```json
+{
+  "mcpServers": {
+    "chain-love": {
+      "type": "http",
+      "url": "https://app.chain.love/mcp"
+    }
+  }
+}
+```
+
+## Usage Examples
+
+- Search and compare RPC providers, indexers, block explorers, oracles, bridges, storage, compute, and developer tools for a target blockchain network.
+- Discover supported networks and infrastructure categories from the Chain.Love registry.
+- Route requests to registered downstream Web3 MCP servers listed at `https://app.chain.love/toolbox/mcpservers`.
+
+## Troubleshooting
+
+- **Connection failure**: Confirm your client supports remote `Streamable HTTP` (`type: "http"`) and outbound HTTPS requests to `https://app.chain.love/mcp`.
+- **Private downstream MCP auth error**: Verify the exact `credentialKey` in `mcpservers.csv` and pass it via the `x-chainlove-cred-<credentialKey>` request header.
